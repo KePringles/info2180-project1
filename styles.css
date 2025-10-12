@@ -1,11 +1,362 @@
-/* Add your CSS to this file */
+/* =========================
+   INFO2180 Project 1 — Styles (clean)
+   ========================= */
+
+/* Base / Reset */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { font-size: 18px; } /* rubric: default text size 18px */
+
 body {
-    margin: 0;
-    font-size: 16px;
+  margin: 0;
+  color: #111827;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; /* rubric: font stack */
+  line-height: 1.6;
+  background: #fff;
 }
 
+img { max-width: 100%; display: block; }
+
+/* Container */
 .container {
-    margin: 0 auto;
-    max-width: 960px;
-    width: 100%;
+  margin: 0 auto;
+  max-width: 960px;
+  width: 100%;
+  padding: 0 1rem;
+}
+
+/* Theme tokens */
+:root {
+  --grey-200: #E2E8F0;
+  --grey-700: #4A5568;
+  --green:    #48BB78;
+  --indigo:   #5A67D8;
+  --nav:      #6b7280;
+  --radius:   10px;
+  --radius-sm: 5px;
+  --shadow:   0 12px 24px rgba(0,0,0,.08), 0 3px 8px rgba(0,0,0,.07);
+
+  /* Section tuning */
+  --nl-col-width: 640px;
+  --gap-above-stories: 1.75rem;   /* tweak 1.5–2.25rem to taste */
+  --stories-right-shift: 24px;    /* how far to push Stories right */
+}
+
+/* -------------------------
+   Header: title left, nav right
+   ------------------------- */
+header {
+  background: #fff; /* rubric: header bg white */
+  border-bottom: 1px solid var(--grey-200);
+  font-size: 18px;  /* rubric: header text size 18px */
+}
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+header nav a {
+  text-decoration: none;
+  color: var(--nav);          /* rubric: #6b7280 */
+}
+header nav a:hover { color: var(--indigo); } /* rubric: hover #5A67D8 */
+
+/* Nav: About = indigo; others = black + bold */
+header nav li:nth-child(1) a {           /* About */
+  color: var(--indigo) !important;       /* same color as Recent Stories */
+  font-weight: 500;                       /* normal weight */
+}
+header nav li:nth-child(2) a,            /* Research */
+header nav li:nth-child(3) a,            /* Stories  */
+header nav li:nth-child(4) a,            /* Partners */
+header nav li:nth-child(5) a {           /* Contact  */
+  color: #000 !important;                 /* black */
+  font-weight: 600 !important;            /* bold */
+}
+
+/* Section spacing */
+main section { padding: 2rem 0; }
+main section + section { padding-top: 2.5rem; }
+
+/* -------------------------
+   HERO ("Live your Healthiest Life Now")
+   ------------------------- */
+.overview-hero { background: transparent; }
+.overview-hero .container {
+  background: var(--grey-200);         /* rubric: #E2E8F0 */
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  display: grid;
+  grid-template-columns: 340px 1fr;    /* image | text */
+  gap: 1.75rem;
+  align-items: center;
+}
+.overview-hero .overview-hero-text h2 { font-weight: 300; } /* your request: not bold */
+.overview-hero .overview-hero-text p { font-size: .9rem; line-height: 1.45; }
+.overview-hero .overview-hero-image img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.08);
+}
+
+/* Tighter gap between HERO and LEARN ABOUT */
+.overview-hero { padding-bottom: .5rem; }
+.overview-hero + .learn-about { padding-top: .5rem !important; margin-top: 0; }
+
+/* -------------------------
+   LEARN ABOUT
+   ------------------------- */
+.learn-about h2 {
+  color: var(--green);  /* rubric: #48BB78 */
+  font-size: 24px;      /* rubric: 24px */
+  text-align: left;     /* your request */
+  margin: 0 0 1.25rem;
+}
+.learn-about .container { max-width: 880px; } /* slight pull-in like your sample */
+.learn-about .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+.learn-about .card {
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  border: 1px solid var(--grey-200); /* rubric: #E2E8F0 */
+  border-radius: var(--radius-sm);   /* rubric: 5px */
+  box-shadow: 0 8px 16px rgba(0,0,0,.06), 0 2px 4px rgba(0,0,0,.05); /* rubric: slight shadow */
+  background: #fff;
+  padding: 1rem;
+  font-size: .9rem;
+  line-height: 1.2;
+}
+.learn-about .card img {
+  width: 100%;
+  height: 180px;     /* uniform image heights */
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: .75rem;
+}
+.learn-about .card h3 {
+  color: var(--green); /* rubric: #48BB78 */
+  font-size: 21px;     /* rubric: 21px */
+  line-height: 1.2;
+  margin: .25rem 0 .5rem;
+  min-height: 2.6rem;  /* align headings across cards */
+}
+.learn-about .card p { margin: 0; }
+
+/* Pull Testing section up closer to the content above */
+.learn-about { padding-bottom: 1rem !important; }
+
+/* -------------------------
+   COVID-19 TESTING
+   ------------------------- */
+.testing { background: transparent; }
+.testing .container {
+  background: var(--grey-700); /* rubric: #4A5568 */
+  color: #fff;                 /* rubric: text white */
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1.5fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+.testing .cta { justify-self: end; }
+.testing .cta .btn {
+  background: var(--green);    /* rubric: #48BB78 */
+  color: #fff;
+  text-decoration: none;
+  padding: .7rem 1rem;
+  border-radius: var(--radius-sm); /* rubric: 5px */
+  font-weight: 400;
+  display: inline-block;
+}
+/* Trim space inside the grey Testing card a bit */
+.testing .container {
+  padding-top: 1.25rem !important;
+  padding-bottom: 1.5rem !important;
+  gap: .6rem !important;  /* tighter grid gap (was 1rem) */
+}
+
+/* -------------------------
+   RECENT STORIES
+   ------------------------- */
+.stories h2 {
+  color: var(--indigo); /* rubric: #5A67D8 */
+  text-align: left;     /* your request */
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+.stories article {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 120px 1fr; /* image | copy */
+  column-gap: 1rem;
+  align-items: start;
+  margin-bottom: 1.25rem;
+}
+.stories article img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%; /* rubric: circular images */
+}
+.stories .article-body h3 {
+  font-size: 18px;  /* rubric: 18px */
+  margin: .25rem 0 .5rem;
+  font-weight: 700;
+}
+.stories a {
+  color: var(--indigo); /* rubric: #5A67D8 */
+  text-decoration: none;
+  font-weight: 600;
+}
+.stories a:hover { text-decoration: underline; }
+
+/* Increase the space above Stories and shift section to the right */
+.testing + .stories { padding-top: var(--gap-above-stories) !important; }
+.stories { padding-bottom: 1.5rem; }
+.stories .container { padding-left: calc(1rem + var(--stories-right-shift)); }
+@media (max-width: 700px) {
+  .stories .container { padding-left: 1rem; }  /* back to normal */
+}
+
+/* -------------------------
+   NEWSLETTER (single, unified block)
+   ------------------------- */
+.newsletter {
+  background: var(--green); /* #48BB78 */
+  color: #fff;
+  padding: 1.75rem 0;       /* keeps the taller look like the mock */
+  margin-top: 0;            /* prevent extra space from above sections */
+}
+.newsletter .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;  /* center the whole column */
+  text-align: center;   /* center heading + blurb */
+  padding-top: 15px !important; 
+}
+.newsletter h3,
+.newsletter p,
+.newsletter form {
+  max-width: var(--nl-col-width);
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.newsletter h3 {
+  margin: 0 0 .6rem;
+  font-weight: 700;
+}
+.newsletter p {
+  text-align: left;       /* “both lines start at same left edge” */
+  margin: 0 0 1.2rem;     /* keep copy spacing from mock */
+  line-height: 1.5;
+  opacity: .95;           /* slightly softer white */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+/* Form row (centered, input + button side by side) */
+.newsletter form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;             /* tighter gap */
+}
+/* Keep wrapper but do not force stretching */
+.newsletter .form-group { 
+  flex: 0 0 auto;         /* don't let the input stretch */
+}
+/* The WHITE BOX (email field) */
+.newsletter .form-group input[type="email"] {
+  width: 280px;           /* “shorter white box” */
+  min-width: 0;
+  padding: .7rem .9rem;
+  font-size: 1rem;
+  background: #fff;
+  color: #111;
+  border: 2px solid rgba(255,255,255,.55);
+  border-radius: 10px;
+  outline: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,.10);
+}
+.newsletter .form-group input[type="email"]::placeholder { color: #9CA3AF; }
+/* Subscribe button */
+.newsletter button.btn {
+  margin-left: 0;
+  padding: .7rem 1rem;
+  min-width: 165px;
+  font-size: 1rem;      /* normal size */
+  font-weight: 400;     /* unbolded label */
+  letter-spacing: normal;
+  text-transform: none;
+  border: none;
+  border-radius: 10px;
+  background: var(--indigo); /* #5A67D8 */
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,.10);
+  cursor: pointer;
+}
+/* Mobile: stack neatly and stay centered */
+@media (max-width: 700px) {
+  .newsletter form { flex-direction: column; width: 100%; }
+  .newsletter .form-group input[type="email"],
+  .newsletter button.btn { width: 100%; min-width: 0; }
+}
+
+/* -------------------------
+   FOOTER
+   ------------------------- */
+footer {
+  background: var(--grey-700); /* rubric: #4A5568 */
+  color: #ffff;                /* rubric: white text */
+  padding: 1.25rem 0;
+}
+footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* -------------------------
+   RESPONSIVE (layout tweaks)
+   ------------------------- */
+@media (max-width: 900px) {
+  .overview-hero .container,
+  .testing .container { grid-template-columns: 1fr; }
+  .learn-about .cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .learn-about .cards { grid-template-columns: 1fr; }
+  .stories article { grid-template-columns: 80px 1fr; }
+  .stories article img { width: 80px; height: 80px; }
+}
+/* Optional fine-tune on wide screens */
+@media (min-width: 900px) {
+  .overview-hero { padding-bottom: .35rem; }
+  .overview-hero + .learn-about { padding-top: .35rem !important; }
 }
